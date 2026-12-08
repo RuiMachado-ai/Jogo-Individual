@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { criarSprite } from '../Materials/sprite.js';
 
-export async function criarPlataforma(nome, x = 0, y = 0, blocos = 3) {
+// cor (opcional): cor hexadecimal multiplicada pelo sprite, para dar um tema ao nível
+export async function criarPlataforma(nome, x = 0, y = 0, blocos = 3, cor = null) {
   const plataforma = new THREE.Group();
   plataforma.name = nome;
   plataforma.userData.tag = 'platform';
@@ -17,6 +18,7 @@ export async function criarPlataforma(nome, x = 0, y = 0, blocos = 3) {
 
     const parte = await criarSprite(spritePath, 1.0);
     parte.position.set(inicioX + i * larguraBloco, 0, 0);
+    if (cor !== null) parte.material.color.setHex(cor);
     plataforma.add(parte);
   }
 

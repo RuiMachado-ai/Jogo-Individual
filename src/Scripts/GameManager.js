@@ -7,6 +7,8 @@ export class GameManager {
   #pausePressed = false;
   pauseMenu = null;
 
+  
+
   start() {
     const btnPause = document.getElementById('btnPause');
     const btnResume = document.getElementById('btnResume');

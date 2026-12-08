@@ -2,16 +2,18 @@
 import * as THREE from 'three';
 import { criarSprite } from '../Materials/sprite.js';
 
-export async function criarBackground(x = 0, y = 0, tintHex = 0x1e293b) {
+// minX / maxX: zona do mundo que o fundo tem de cobrir
+export async function criarBackground(x = 0, y = 0, tintHex = 0x1e293b, minX = -30, maxX = 90) {
   const fundos = new THREE.Group();
   fundos.name = 'Backgrounds';
   fundos.position.set(x, y, 0);
 
-  // Painéis largos repetidos sem sobreposição estranha no centro
+  // Painéis largos lado a lado, até cobrir todo o nível
   const larguraPainel = 14;
-  for (const offsetX of [-larguraPainel, 0, larguraPainel]) {
+  const quantidade = Math.ceil((maxX - minX) / larguraPainel) + 1;
+  for (let i = 0; i < quantidade; i++) {
     const bg = await criarSprite('assets/Sprites/Objects/BG.png', larguraPainel);
-    bg.position.set(offsetX, 0.5, -2);
+    bg.position.set(minX + i * larguraPainel, 0.5, -2);
     bg.material.color.setHex(tintHex);
     bg.material.opacity = 0.35;
     bg.material.depthWrite = false;
