@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cavaleiro das Sombras — Menu Principal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #bae6fd 78%, #4ade80 78%);
+      color: #1e293b;
+    }
+
+    /* Camadas decorativas de colinas, relva e terra no fundo */
+    .scenery-back {
+      position: fixed;
+      left: -5%;
+      right: -5%;
+      bottom: 14%;
+      height: 22%;
+      background: #22c55e;
+      border-top: 5px solid #15803d;
+      border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+      z-index: 0;
+    }
+
+    .scenery-grass {
+      position: fixed;
+      left: -5%;
+      right: -5%;
+      bottom: 9%;
+      height: 12%;
+      background: #4ade80;
+      border-top: 5px solid #14532d;
+      border-radius: 40% 60% 0 0 / 45% 45% 0 0;
+      z-index: 1;
+    }
+
+    .scenery-dirt {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 11%;
+      background: repeating-linear-gradient(
+        90deg,
+        #78350f 0px,
+        #78350f 48px,
+        #6b2e0c 48px,
+        #6b2e0c 96px
+      );
+      border-top: 6px solid #16a34a;
+      box-shadow: inset 0 8px 0 #15803d;
+      z-index: 2;
+    }
+
+    .menu-card {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      max-width: 530px;
+      background: #fef3c7;
+      border: 4px solid #1e293b;
+      border-radius: 22px;
+      padding: 34px 36px 28px;
+      box-shadow: 0 10px 0 #1e293b, 0 18px 30px rgba(15, 23, 42, 0.28);
+      text-align: center;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: #4ade80;
+      color: #14532d;
+      border: 3px solid #1e293b;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 0 #1e293b;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      line-height: 1.1;
+      color: #1e293b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 3px 0 #fde68a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #57534e;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .btn-cartoon {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      color: #14532d;
+      background: #4ade80;
+      border: 3.5px solid #1e293b;
+      border-radius: 14px;
+      box-shadow: 0 6px 0 #1e293b;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    .btn-cartoon:hover {
+      background: #86efac;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #1e293b;
+    }
+
+    .btn-cartoon:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1e293b;
+    }
+
+    .btn-secondary {
+      background: #fde68a;
+      color: #451a03;
+    }
+
+    .btn-secondary:hover {
+      background: #fef08a;
+    }
+
+    .controls-box {
+      margin-top: 20px;
+      padding: 12px 14px;
+      background: #ffedd5;
+      border: 3px solid #78350f;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      color: #451a03;
+      line-height: 1.55;
+    }
+
+    .controls-box strong {
+      color: #78350f;
+    }
+
+    /* Modal de Créditos */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fef3c7;
+      border: 4px solid #1e293b;
+      border-radius: 20px;
+      padding: 28px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 0 #1e293b;
+      text-align: left;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .modal-content h2 {
+      color: #15803d;
+      margin-bottom: 12px;
+      font-size: 1.45rem;
+    }
+
+    .modal-content p {
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+    }
+
+    .modal-content a {
+      color: #0369a1;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="scenery-back"></div>
+  <div class="scenery-grass"></div>
+  <div class="scenery-dirt"></div>
+
+  <main class="menu-card">
+    <span class="badge-top">Aventura 2D de Plataformas</span>
+    <h1>Cavaleiro das Sombras</h1>
+    <p class="subtitle">Salta entre colinas de terra e relva, recolhe as chaves e abre o portal!</p>
+
+    <a href="nivel1.html" class="btn-cartoon" onclick="localStorage.setItem('scoreTotal', '0')">
+      Iniciar Aventura
+    </a>
+    <button type="button" class="btn-cartoon btn-secondary" id="btnCreditos">
+      Créditos &amp; Licenças
+    </button>
+
+    <div class="controls-box">
+      <strong>Controlos:</strong><br />
+      Mover: <b>A / D</b> ou <b>Setas ◀ ▶</b> &nbsp;|&nbsp;
+      Saltar (Duplo): <b>Espaço / W / ▲</b> &nbsp;|&nbsp;
+      Pausa: <b>ESC</b>
+    </div>
+  </main>
+
+  <div class="modal" id="modalCreditos">
+    <div class="modal-content">
+      <h2>Créditos do Projeto</h2>
+      <p><strong>Aluno:</strong> Rui César Coutinho Machado</p>
+      <p><strong>Ano Curricular:</strong> 2.º / 3.º Ano</p>
+      <p><strong>Curso:</strong> Engenharia Informática — Universidade da Beira Interior (UBI)</p>
+      <p><strong>Unidade Curricular:</strong> Desenvolvimento de Jogos Web e Móveis</p>
+      <p><strong>Docente Responsável:</strong> Prof. Nuno Carapito</p>
+      <hr style="border: none; border-top: 2px dashed #d97706; margin: 12px 0;" />
+      <p><strong>Assets Gráficos (Licença CC0 1.0 Universal):</strong></p>
+      <p>• <a href="https://kenney.nl/assets/pixel-platformer" target="_blank" rel="noopener noreferrer">Kenney — Pixel Platformer</a></p>
+      <p>• <a href="https://kenney.nl/assets/platformer-art-extended-enemies" target="_blank" rel="noopener noreferrer">Kenney — Platformer Art Extended Enemies</a></p>
+      <button type="button" class="btn-cartoon" id="btnFecharCreditos" style="margin-top: 16px;">
+        Fechar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modalCreditos');
+    document.getElementById('btnCreditos').addEventListener('click', () => modal.classList.add('active'));
+    document.getElementById('btnFecharCreditos').addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>

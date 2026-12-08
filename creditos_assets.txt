@@ -1,0 +1,12 @@
+Projeto: Cavaleiro das Sombras
+Autor: Rui César Coutinho Machado
+UC: Desenvolvimento de Jogos Web e Móveis — UBI
+
+Fontes dos Assets Utilizados:
+1. Pixel Platformer (Kenney.nl)
+   Link: https://kenney.nl/assets/pixel-platformer
+   Licença: Creative Commons Zero (CC0 1.0 Universal)
+
+2. Platformer Art: Extended Enemies (Kenney.nl)
+   Link: https://kenney.nl/assets/platformer-art-extended-enemies
+   Licença: Creative Commons Zero (CC0 1.0 Universal)

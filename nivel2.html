@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cavaleiro das Sombras — Nível 2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { overflow: hidden; background: #090d16; }
+    #hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #38bdf8;
+      padding: 8px 16px;
+      border-radius: 10px;
+      color: #f8fafc;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .hearts img { width: 24px; height: 24px; image-rendering: pixelated; }
+    #btnPause {
+      pointer-events: auto;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #pauseMenu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+    }
+    #pauseMenu.active { display: flex; }
+    .pause-box {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 14px;
+      padding: 32px;
+      text-align: center;
+      width: 320px;
+      color: #f8fafc;
+    }
+    .pause-box h2 { color: #38bdf8; margin-bottom: 20px; }
+    .pause-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .pause-btn.sec { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div class="hud-group">
+      <span>Nível 2: Masmorra</span>
+      <div class="hearts">
+        <img id="life1" src="assets/Sprites/Objects/Heart.png" alt="Vida" />
+        <img id="life2" src="assets/Sprites/Objects/Heart.png" alt="Vida" />
+        <img id="life3" src="assets/Sprites/Objects/Heart.png" alt="Vida" />
+      </div>
+    </div>
+    <div class="hud-group">
+      <span id="hud-keys">Chaves: 0 / 4</span>
+      <span>|</span>
+      <span id="hud-score">Pontos: 0</span>
+      <button id="btnPause">Pausa (ESC)</button>
+    </div>
+  </div>
+
+  <div id="pauseMenu">
+    <div class="pause-box">
+      <h2>Jogo em Pausa</h2>
+      <button class="pause-btn" id="btnResume">Continuar</button>
+      <a href="nivel2.html" class="pause-btn sec">Reiniciar Nível</a>
+      <a href="index.html" class="pause-btn sec">Menu Principal</a>
+    </div>
+  </div>
+
+  <script type="module" src="./src/Scenes/nivel2.js"></script>
+</body>
+</html>
